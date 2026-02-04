@@ -1,0 +1,13 @@
+# version: '3.8' YA NO ES NECESARIO EN VERSIONES DE DOCKER MODERNAS
+
+services:
+  web:
+    build: .
+    volumes:
+      - .:/app
+    ports:
+      - "8000:8000"
+    environment:
+      - DEBUG=1
+    stdin_open: true
+    tty: true

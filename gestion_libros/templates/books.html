@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h1>books!</h1>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Save</button>
+</form> 
+
+show lists of books
+<ul>
+    {% for book in books %}
+        <li>{{ book.title }} by {{ book.author.name }}</li>
+    {% endfor %}    
+</ul>
+
+
+</body>
+</html>

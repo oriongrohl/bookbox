@@ -1,7 +1,7 @@
-from django.shortcuts import render
+from django.shortcuts import redirect, render
 from django.views import View
 import requests
-from gestion_libros.models import Book, List
+from gestion_libros.models import Autor, Book, Genre, List
 
 # Create your views here.
 class BooksView(View): # View to handle book display
@@ -52,3 +52,60 @@ def buscador(request):
         resultados = buscar_libros_api(query)
     
     return render(request, 'buscador.html', {'resultados': resultados, 'query': query})
+
+
+def gestionar_favoritos(request):
+    # add favorito
+    if request.method=='POST':
+        # extraer datos del formulario
+        accion = request.POST.get('action')
+            
+        titulo = request.POST.get('titulo')
+        autor = request.POST.get('autor')
+        num_paginas = request.POST.get('num_paginas')
+        genre = request.POST.get('genre')
+        if accion == 'action_add':
+            # 2. Lógica "Get or Create" para el Autor
+            # Esto evita que si añades dos libros del mismo autor, se cree el autor dos veces
+            autor_obj, _ = Autor.objects.get_or_create(name=autor)
+
+            # 3. Lógica "Get or Create" para el Libro
+            # Buscamos un género por defecto o el primero que encuentres
+            genero_defecto, _ = Genre.objects.get_or_create(name="Ficción")
+
+            libro_obj, _ = Book.objects.get_or_create(
+                title=titulo,
+                author=autor_obj,
+                defaults={
+                    'genre': genero_defecto,
+                    'number_pages': 0  # Dato temporal si no lo tienes de la API
+                }
+            )
+
+            # 4. Buscamos la lista FAVORITOS de este usuario
+            lista_favs, _ = List.objects.get_or_create(
+                user=request.user,
+                tipo='FAVORITES',
+                defaults={'name': 'Mis Favoritos', 'description': 'Libros que me encantan'}
+            )
+            # 5. Metemos el libro en la lista (Many-to-Many)
+            lista_favs.books.add(libro_obj)
+
+            return redirect('buscador')
+        if accion == 'action_delete':
+            lista_favs,_ = List.objects.get_or_create(user=request.user, tipo = 'FAVORITES') # ponemos el ,_ pq el metogo get or create de python devuelve una tupla conn un booleano q no queremos
+            libro_borrar = Book.objects.filter(title=titulo).first()
+            lista_favs.books.remove(libro_borrar)
+            return redirect('lista_favoritos')
+
+    # listar favoritos
+    if request.method=='GET':
+        lista_obj = List.objects.filter(user=request.user, tipo='FAVORITES').first()
+        libros_guardados = lista_obj.books.all() if lista_obj else []
+
+        return render(request, 'lista_favoritos.html', {'libros': libros_guardados})
+
+    
+
+    
+    return redirect('losmuertos')

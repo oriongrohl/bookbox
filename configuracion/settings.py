@@ -28,7 +28,8 @@ SECRET_KEY = 'django-insecure-yk3$+7p2filh*1)9t+33nwp8!6_i+d_9y0j@5%o$%%uu)3@37b
 DEBUG = True
 
 ALLOWED_HOSTS = [
-    'unblunted-perishless-chadwick.ngrok-free.dev'
+    'unblunted-perishless-chadwick.ngrok-free.dev', #! la coma es importante si no no lo lee
+    '127.0.0.1'
 ]
 CSRF_TRUSTED_ORIGINS = [
     'https://unblunted-perishless-chadwick.ngrok-free.dev'
@@ -126,6 +127,12 @@ STATIC_URL = 'static/'
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField' # a peticin de un warning de las migraciones
 
 # a lo que se redirige despues del login/logout
-LOGIN_REDIRECT_URL = reverse_lazy('index')
+LOGIN_REDIRECT_URL = reverse_lazy('buscador')
 
-LOGOUT_REDIRECT_URL = reverse_lazy('index')
+LOGOUT_REDIRECT_URL = reverse_lazy('login')
+
+# logo
+STATIC_URL = 'static/'
+STATICFILES_DIRS = [
+    BASE_DIR / "static",
+]

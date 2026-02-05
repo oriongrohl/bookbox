@@ -1,30 +1,96 @@
 <!DOCTYPE html>
 <html lang="en">
+{% extends 'base.html' %} {% block content %} 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>BookBox</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <style>
+        .btn-outline-light:hover {
+            transform: scale(1.1);
+            background-color: #f8f9fa !important;
+            transition: 0.2s;
+        }
+        /* Añade esto a tu style.css */
+        .card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-10px); /* La tarjeta sube un poquito */
+            box-shadow: 0 10px 20px rgba(155, 186, 98, 0.3); /* Sombra con tu color verde */
+            border-color: #9bba62; /* El borde brilla en verde */
+        }
+    </style>
 </head>
-<body style = "background-color: rgb(30, 0, 30); color: white; text-align: center;">
-    <form method="GET" action="{% url 'buscador' %}" style = "background-color: blueviolet;">
-        <h1>BookBox - Buscar libros</h1>
+<!-- style = "background-color: rgb(30, 0, 30); color: white; text-align: center; -->
+<body style = "color: white; text-align: center; background-color: rgb(55, 55, 55);">
+    <form method="GET" action="{% url 'buscador' %}">
+        <h1>Buscador</h1>
         <input type="text" name="q" placeholder="Busca un libro..." value="{{ query }}">
-        <button type="submit" class="btn btn-primary">Buscar</button>
+        <button type="submit" class="btn btn-primary" style="background-color: beige; color: black;">Buscar</button>
     </form>
 
-    <div style="margin-top: 20px;">
-        {% for libro in resultados %}
-            <div style="border: 1px solid #ccc; margin: 10px; padding: 10px; display: flex;">
-                <img src="{{ libro.portada }}" alt="Portada" style="width: 50px; margin-right: 10px;">
-                <div>
-                    <strong>{{ libro.titulo }}</strong> - {{ libro.autores }}
-                    <p>{{ libro.descripcion|truncatewords:20 }} - Editorial: {{ libro.editorial }}</p>
-                    <button class="btn btn-success">Añadir a mis libros</button>
+    <div class="container mt-4">
+        <div class="row row-cols-1 row-cols-md-2 g-4">
+            {% for libro in resultados %}
+            <div class="col">
+                <div class="card h-100 shadow" style="background-color: #1e1e1e; border: 1px solid #333; border-radius: 15px; color: #e0e0e0;">
+                    <div class="row g-0 h-100">
+                        
+                        <div class="col-5">
+                            <img src="{{ libro.portada }}" alt="Portada" 
+                                style="width: 100%; height: 250px; object-fit: cover; border-radius: 15px 0 0 15px;">
+                        </div>
+
+                        <div class="col-7 d-flex flex-column">
+                            <div class="card-body flex-grow-1">
+                                <h5 class="card-title" style="color: #9bba62; font-weight: bold; font-size: 1.1rem;">{{ libro.titulo }}</h5>
+                                <p class="text-muted small mb-2">{{ libro.autores }}</p>
+                                <p class="card-text" style="font-size: 0.85rem; color: #bbb;">
+                                    {{ libro.descripcion|truncatewords:15 }}
+                                </p>
+
+                                <a href="https://www.amazon.es/s?k={{ libro.titulo }}&i=stripbooks" 
+                                    target="_blank" 
+                                    class="btn btn-warning btn-sm">
+                                    Comprar en Amazon 🛒
+                                </a>
+                            </div>
+
+                            <div class="card-footer bg-transparent border-0 d-flex justify-content-between align-items-center pb-3">
+                                <form action="{% url 'gestionar_favoritos' %}" method="POST" class="m-0">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="titulo" value="{{ libro.titulo }}">
+                                    <input type="hidden" name="autor" value="{{ libro.autores }}">
+                                    <input type="hidden" name="num_paginas" value="200">
+                                    <input type="hidden" name="genre" value="prueba">
+                                    <input type="hidden" name="action" value="action_add">
+
+                                    <button type="submit" class="btn-fav" style="background:none; border:none; font-size: 1.5rem; cursor:pointer;">
+                                        ❤️
+                                    </button>
+                                </form>
+
+                                <button class="btn btn-sm" style="background-color: #800080; color: white; border-radius: 8px; font-weight: bold; padding: 5px 10px;">
+                                    + Añadir
+                                </button>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
-        {% endfor %}
+            {% empty %}
+            <div class="col-12 text-center text-white">
+                <p>No se encontraron resultados.</p>
+            </div>
+            {% endfor %}
+        </div>
     </div>
 </body>
+{% endblock %}
 </html>
 

@@ -1,0 +1,35 @@
+body {
+    overflow-x: hidden; /* Evita que las manchas creen scroll */
+    background-color: #f8f9fa; /* Un fondo clarito para que resalten */
+}
+
+/* 1. Limpiamos el contenedor (quitamos el contraste) */
+.liquid-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: -1;
+}
+
+/* 2. Estilo de mancha suave */
+.cursor-gradient {
+    position: absolute;
+    width: 500px;  /* Un poco más grandes para que luzcan más */
+    height: 500px;
+    border-radius: 50%;
+    filter: blur(100px); /* Desenfoque muy alto para el efecto mancha */
+    opacity: 0.5;        /* Transparencia para que no cansen la vista */
+    pointer-events: none;
+}
+
+/* 3. Colores con degradado para que se vean más ricas */
+#gradient1 {
+    background: radial-gradient(circle, rgb(155, 186, 98));
+}
+
+#gradient2 {
+    background: radial-gradient(circle, rgb(128, 0, 128));
+}

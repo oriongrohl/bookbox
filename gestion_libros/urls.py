@@ -6,7 +6,7 @@ book_box = views.BooksView()
 
 # Define the URL patterns
 urlpatterns = [
-    path('', views.home, name='index'),
+    
     path('accounts/', include('django.contrib.auth.urls')),
     
 ]

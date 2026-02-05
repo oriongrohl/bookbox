@@ -18,7 +18,8 @@ from django.contrib import admin
 from django.urls import path, include
 from django.contrib.auth.views import LoginView, LogoutView
 
-from gestion_libros.views import buscador
+from gestion_libros import views
+from gestion_libros.views import buscador, gestionar_favoritos
 
 urlpatterns = [
     path('admin/', admin.site.urls),
@@ -27,6 +28,9 @@ urlpatterns = [
     # login y logout
     path('login/', LoginView.as_view(), name= 'login'),
     path('logout/', LogoutView.as_view(), name= 'logout'),
+    #buscador
+    path('', buscador, name='buscador'),
     path('buscador/', buscador, name='buscador'),
-
+    path('lista_favoritos/', views.gestionar_favoritos, name='lista_favoritos'),
+    path('gestionar_favoritos/', views.gestionar_favoritos, name='gestionar_favoritos'),
 ]

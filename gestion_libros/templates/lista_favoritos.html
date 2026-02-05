@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+{% extends 'base.html' %} {% block content %} 
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div class="card shadow-sm p-4">
+        <h1 class="mb-4">Tus favoritos, {{ user.username }}</h1>
+
+        {% if libros %}
+            <div class="list-group">
+                {% for libro in libros %}
+                    <div class="list-group-item">
+                        <div style="width: 80%; float: left;">
+                            <h5 class="mb-1">{{ libro.title }}</h5>
+                            <p class="mb-1 text-muted">{{ libro.author.name }}</p>
+                        </div>
+                        
+                        <div style="width: 20%; float: right;">
+                            <form action="{% url 'gestionar_favoritos' %}" method="POST" class="m-0">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="titulo" value="{{ libro.title }}">
+                                    <input type="hidden" name="action" value="action_delete">
+                                    <button type="submit" class="fa fa-trash" style="background:none; border:none; font-size: 1.5rem; cursor:pointer;">
+                                    </button>
+                                </form>
+                            
+                        </div> 
+                        
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="alert alert-info">
+                Aún no has guardado libros. ¡Ve al buscador!
+            </div>
+        {% endif %}
+    </div>
+</body>
+{% endblock %}
+
+</html>
+    

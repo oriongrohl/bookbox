@@ -35,6 +35,17 @@ class Book(models.Model):
     editorial = models.ForeignKey(Editorial, on_delete=models.CASCADE, null=True, blank=True) # null y blank provisional para evitar problemas con los libros de prueba, pero en un proyecto real esto no deberia ser null ni blank
     number_edition = models.IntegerField(null=True, blank=True)
 
+    STATUS_CHOICES = [
+        ('PENDIENTE', '📖 Pendiente'),
+        ('LEYENDO', '👓 Leyendo'),
+        ('LEIDO', '✅ Leído'),
+    ]
+    status = models.CharField(
+        max_length=20, 
+        choices=STATUS_CHOICES, 
+        default='PENDIENTE'
+    )
+
     # REGLA DE NEGOCIO 1: Un libro no puede tener menos de 10 páginas
     def clean(self):
         from django.core.exceptions import ValidationError

@@ -29,8 +29,10 @@ urlpatterns = [
     path('login/', LoginView.as_view(), name= 'login'),
     path('logout/', LogoutView.as_view(), name= 'logout'),
     #buscador
-    path('', buscador, name='buscador'),
+    path('home/', views.buscador, name='buscador'),
+    path('',  LoginView.as_view(), name= 'login'),
     path('buscador/', buscador, name='buscador'),
     path('lista_favoritos/', views.gestionar_favoritos, name='lista_favoritos'),
     path('gestionar_favoritos/', views.gestionar_favoritos, name='gestionar_favoritos'),
+    path('actualizar_estado/<int:libro_id>/', views.actualizar_estado_libro, name='actualizar_estado_libro'),
 ]
